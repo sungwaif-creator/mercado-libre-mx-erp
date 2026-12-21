@@ -120,7 +120,9 @@ The correction review endpoint records the supervisor decision and audit trail. 
 - [x] Argon2 password hashing, JWT login and current-user endpoint
 - [x] Supervisor-only correction review list and review decision audit
 - [x] Initial Alembic schema migration and unit tests for security, permissions and FIFO planning
-- [ ] Run Docker-based migration and test suite in a real development environment
+- [ ] Run Docker-based migration and test suite in a real development environment (GitHub Actions workflow is being queued/executed)
 - [ ] Employee task API and supervisor approval inbox UI
+- [x] Order, payment and refund data models
+- [x] FIFO receipt-lot allocation service with stock movement traceability
 - [ ] Finance fees, settlement reconciliation and period close
 - [ ] Full order/inventory workflows and frontend modules
