@@ -63,3 +63,27 @@ Simulated data must never be presented as actual business data.
 - [ ] Simulated platform connector
 - [ ] Automated tests and local deployment
 - [ ] Later: per-store OAuth and live platform synchronization
+
+
+## Run locally
+
+Requirements: Docker Desktop with Docker Compose.
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+- Web UI: http://localhost:5173
+- API docs: http://localhost:8000/docs
+- Health check: http://localhost:8000/api/v1/health
+
+The Compose database password is for local development only. Replace all development credentials and configure managed secrets before any shared or production deployment. The API currently exposes a demo endpoint only; authentication and production business workflows are not implemented yet.
+
+## Tests
+
+```bash
+cd apps/api
+pip install -r requirements.txt
+PYTHONPATH=. pytest -q
+```
