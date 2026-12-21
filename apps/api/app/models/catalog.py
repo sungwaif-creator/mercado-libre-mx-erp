@@ -1,4 +1,5 @@
 import uuid
+from decimal import Decimal
 from datetime import datetime
 from sqlalchemy import Boolean, DateTime, ForeignKey, Numeric, String, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import UUID
@@ -30,7 +31,7 @@ class MarketplaceItem(Base):
     external_item_id: Mapped[str] = mapped_column(String(100), nullable=False)
     title: Mapped[str] = mapped_column(String(300), nullable=False)
     currency: Mapped[str] = mapped_column(String(3), default="MXN", nullable=False)
-    current_price: Mapped[float | None] = mapped_column(Numeric(18, 4))
+    current_price: Mapped[Decimal | None] = mapped_column(Numeric(18, 4))
     data_mode: Mapped[str] = mapped_column(String(16), default="SIMULATED", nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
 
@@ -42,5 +43,5 @@ class SKUItemMapping(Base):
     tenant_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("tenants.id", ondelete="RESTRICT"), nullable=False, index=True)
     internal_sku_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("internal_skus.id", ondelete="RESTRICT"), nullable=False)
     marketplace_item_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("marketplace_items.id", ondelete="RESTRICT"), nullable=False)
-    units_per_item: Mapped[float] = mapped_column(Numeric(18, 4), default=1, nullable=False)
+    units_per_item: Mapped[Decimal] = mapped_column(Numeric(18, 4), default=1, nullable=False)
     is_primary: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
