@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.core.dependencies import get_current_user
@@ -36,7 +37,7 @@ def list_corrections(db: Session = Depends(get_db), user: User = Depends(get_cur
 
 
 @router.post("/{request_id}/review", response_model=CorrectionPublic)
-def review_correction(request_id: str, payload: CorrectionReview, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+def review_correction(request_id: UUID, payload: CorrectionReview, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     require_general_supervisor(user)
     request = db.query(CorrectionRequest).filter(
         CorrectionRequest.id == request_id,
