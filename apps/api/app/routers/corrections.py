@@ -3,7 +3,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from app.core.dependencies import get_current_user
-from app.core.permissions import require_general_supervisor
+from app.core.permissions import require_general_supervisor, require_employee_or_supervisor
 from app.db.session import get_db
 from app.models.governance import ApprovalDecision, AuditEvent, CorrectionRequest
 from app.models.identity import User
@@ -14,6 +14,7 @@ router = APIRouter(prefix="/corrections", tags=["correction requests"])
 
 @router.post("", response_model=CorrectionPublic, status_code=status.HTTP_201_CREATED)
 def create_correction(payload: CorrectionCreate, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    require_employee_or_supervisor(user)
     request = CorrectionRequest(
         tenant_id=user.tenant_id,
         requester_user_id=user.id,
