@@ -108,3 +108,19 @@ docker compose exec -e INITIAL_TENANT_SLUG=company-main -e INITIAL_TENANT_NAME="
 ```
 
 The correction review endpoint records the supervisor decision and audit trail. It deliberately does not apply arbitrary field changes yet; applying approved corrections will be implemented through entity-specific validated services to prevent unsafe generic database writes.
+
+
+## Current implementation status
+
+- [x] Tenant, company, user and store data models
+- [x] Internal SKU, marketplace Item and cross-store SKU mapping
+- [x] Order, order line, payment and refund data models
+- [x] Warehouse, inventory position, receipt lot and stock movement models
+- [x] FIFO allocation planner and transactional allocation service
+- [x] Argon2 password hashing, JWT login and current-user endpoint
+- [x] Supervisor-only correction review list and review decision audit
+- [x] Initial Alembic schema migration and unit tests for security, permissions and FIFO planning
+- [ ] Run Docker-based migration and test suite in a real development environment
+- [ ] Employee task API and supervisor approval inbox UI
+- [ ] Finance fees, settlement reconciliation and period close
+- [ ] Full order/inventory workflows and frontend modules
