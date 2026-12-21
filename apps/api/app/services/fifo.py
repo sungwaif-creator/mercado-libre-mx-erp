@@ -53,6 +53,14 @@ def allocate_fifo_for_order_line(
         raise ValueError("Order line not found in this tenant")
     if order_line.internal_sku_id is None:
         raise ValueError("Order line must be mapped to an internal SKU before costing")
+    existing = db.execute(
+        select(FIFOCostAllocation.id).where(
+            FIFOCostAllocation.tenant_id == tenant_id,
+            FIFOCostAllocation.order_line_id == order_line_id,
+        ).limit(1)
+    ).first()
+    if existing:
+        raise ValueError("FIFO cost allocation already exists for this order line")
 
     lots = db.execute(
         select(ReceiptLot).where(
@@ -71,8 +79,11 @@ def allocate_fifo_for_order_line(
             InventoryPosition.internal_sku_id == order_line.internal_sku_id,
         ).with_for_update()
     ).scalar_one_or_none()
-    if position is None or Decimal(position.quantity_on_hand) < Decimal(requested_quantity):
-        raise InsufficientStockError("Inventory position does not contain the requested quantity")
+    if position is None:
+        raise InsufficientStockError("Inventory position does not exist")
+    available_position = Decimal(position.quantity_on_hand) - Decimal(position.quantity_reserved) - Decimal(position.quantity_unavailable)
+    if available_position < Decimal(requested_quantity):
+        raise InsufficientStockError("Available inventory position does not contain the requested quantity")
 
     created = []
     for lot, quantity, unit_cost in plan:
