@@ -87,3 +87,24 @@ cd apps/api
 pip install -r requirements.txt
 PYTHONPATH=. pytest -q
 ```
+
+
+## Identity and database foundation
+
+The API now includes the initial tenant/company/user/store, SKU/marketplace-item mapping and governance schema, Alembic migration configuration, Argon2 password hashing, expiring JWT access tokens, login/current-user endpoints and correction-request submission/review endpoints.
+
+Create the first supervisor only after the database is running. Supply these values as environment variables to the one-time bootstrap script:
+- `INITIAL_TENANT_SLUG`
+- `INITIAL_TENANT_NAME`
+- `INITIAL_COMPANY_NAME`
+- `INITIAL_SUPERVISOR_EMAIL`
+- `INITIAL_SUPERVISOR_NAME`
+- `INITIAL_SUPERVISOR_PASSWORD` (minimum 14 characters)
+
+Example command (replace placeholders; do not commit real credentials):
+
+```bash
+docker compose exec -e INITIAL_TENANT_SLUG=company-main -e INITIAL_TENANT_NAME="Main Company" -e INITIAL_COMPANY_NAME="Legal Company Name" -e INITIAL_SUPERVISOR_EMAIL="admin@example.com" -e INITIAL_SUPERVISOR_NAME="General Supervisor" -e INITIAL_SUPERVISOR_PASSWORD="REPLACE_WITH_LONG_SECRET" api python -m scripts.create_initial_supervisor
+```
+
+The correction review endpoint records the supervisor decision and audit trail. It deliberately does not apply arbitrary field changes yet; applying approved corrections will be implemented through entity-specific validated services to prevent unsafe generic database writes.
